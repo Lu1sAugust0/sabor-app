@@ -1,0 +1,84 @@
+/* Cores e fontes */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+  --ion-color-orange: #ff5722;
+  --ion-color-orange-rgb: 255, 87, 34;
+  --ion-color-orange-contrast: #ffffff;
+  --ion-color-orange-contrast-rgb: 255, 255, 255;
+  --ion-color-orange-shade: #e04e1e;
+  --ion-color-orange-tint: #ff6a38;
+}
+
+.ion-page {
+  font-family: 'Inter', sans-serif;
+}
+
+ion-header {
+  ion-toolbar {
+    --background: #f8f9fa;
+  }
+
+  ion-searchbar {
+    --background: #fff;
+    --border-radius: 12px;
+    --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+}
+
+ion-content {
+  --background: #f8f9fa;
+}
+
+.featured-card {
+  --background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-item {
+  --background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recipe-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.tab-bar {
+  --background: #ffffff;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.tab-bar ion-tab-button {
+  --color: #757575;
+  --color-selected: var(--ion-color-orange);
+  --background: #fff;
+  
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+.discover-title {
+  color: #333;
+  font-weight: 700;
+}
+
+.recipe-list-title {
+  color: #333;
+  font-weight: 700;
+}
+
+.recipe-item-title {
+  color: #333;
+  font-weight: 600;
+}
+
+.recipe-item-description {
+  color: #757575;
+  font-size: 14px;
+}

@@ -1,0 +1,110 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title class="font-semibold text-white">Descubra Sabores</ion-title>
+    <ion-buttons slot="end">
+      <!-- Botão temporário para simular logout ou ação de usuário -->
+      <ion-button routerLink="/logout">
+        <ion-icon name="person-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Área de Busca (Searchbar) -->
+  <div class="p-4 bg-primary sticky top-0 z-10 shadow-md">
+    <ion-searchbar 
+      placeholder="Buscar receitas..." 
+      (ionInput)="searchRecipes($event)"
+      debounce="500"
+      color="light"
+      class="custom-search"
+    ></ion-searchbar>
+  </div>
+  
+  <div class="p-4">
+    <!-- Indicador de Loading e Erro -->
+    <div *ngIf="isLoading && filteredRecipes.length === 0" class="flex justify-center items-center h-48">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p class="ml-3 text-gray-600">Carregando a próxima página...</p>
+    </div>
+
+    <div *ngIf="error && filteredRecipes.length === 0" class="text-center p-8">
+      <ion-icon name="warning-outline" class="text-red-500 text-3xl"></ion-icon>
+      <p class="mt-2 text-red-500 font-medium">{{ error }}</p>
+    </div>
+
+    <!-- Lista de Receitas (Feed) -->
+    <div *ngIf="filteredRecipes.length > 0" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+      
+      <!-- Card de Receita -->
+      <ion-card *ngFor="let recipe of filteredRecipes" 
+        class="recipe-card relative overflow-hidden transition duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1"
+        (click)="goToRecipeDetail(recipe.idMeal)">
+        
+        <!-- Imagem da Receita -->
+        <div class="relative w-full h-36">
+            <img 
+                [src]="recipe.strMealThumb" 
+                [alt]="recipe.strMeal" 
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x200/9ca3af/ffffff?text=Sem+Imagem';"
+            />
+            
+            <!-- Botão de Salvar (Coração) -->
+            <ion-button 
+                (click)="toggleSave(recipe); $event.stopPropagation()" 
+                size="small" 
+                fill="clear"
+                class="absolute top-2 right-2 z-10 p-0 m-0"
+                [color]="recipe.isSaved ? 'danger' : 'light'">
+                <ion-icon [name]="recipe.isSaved ? 'heart' : 'heart-outline'" slot="icon-only"></ion-icon>
+            </ion-button>
+        </div>
+        
+        <!-- Detalhes do Card -->
+        <ion-card-header class="p-3">
+          <ion-card-title class="text-sm font-semibold truncate text-gray-800">{{ recipe.strMeal }}</ion-card-title>
+        </ion-card-header>
+      </ion-card>
+      
+    </div>
+
+    <!-- Estado de Lista Vazia após busca ou final do feed -->
+    <div *ngIf="!isLoading && filteredRecipes.length === 0" class="flex flex-col items-center justify-center h-48 text-center">
+      <ion-icon name="sad-outline" class="text-gray-400 text-4xl mb-4"></ion-icon>
+      <h2 class="text-xl font-bold text-gray-800 mb-2">Nenhuma Receita Encontrada</h2>
+      <p class="text-gray-600">Tente buscar por outro termo ou role para carregar mais.</p>
+    </div>
+
+    <!-- Infinite Scroll -->
+    <ion-infinite-scroll (ionInfinite)="loadMoreRecipes($event)">
+      <ion-infinite-scroll-content
+        loadingText="Carregando mais sabores..."
+        loadingSpinner="bubbles">
+      </ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  </div>
+  
+  <!-- CORREÇÃO DO FOOTER: O footer não é mais esticado e fica sempre na parte inferior da tela, sem interferir na rolagem do conteúdo. -->
+</ion-content>
+
+<!-- Footer fixo para navegação -->
+<ion-footer class="ion-no-border">
+  <ion-toolbar class="bg-white border-t border-gray-200">
+    <ion-tab-bar class="flex justify-around items-center h-full">
+      <ion-tab-button routerLink="/feed" class="flex-1 flex flex-col items-center">
+        <ion-icon name="home-outline" class="text-2xl"></ion-icon>
+        <ion-label class="text-xs">Início</ion-label>
+      </ion-tab-button>
+      <ion-tab-button routerLink="/salvas" class="flex-1 flex flex-col items-center">
+        <ion-icon name="bookmark-outline" class="text-2xl"></ion-icon>
+        <ion-label class="text-xs">Salvas</ion-label>
+      </ion-tab-button>
+      <ion-tab-button routerLink="/sobre-grupo" class="flex-1 flex flex-col items-center">
+        <ion-icon name="people-outline" class="text-2xl"></ion-icon>
+        <ion-label class="text-xs">Grupo</ion-label>
+      </ion-tab-button>
+    </ion-tab-bar>
+  </ion-toolbar>
+</ion-footer>

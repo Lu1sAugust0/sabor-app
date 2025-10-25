@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+.ion-page {
+  font-family: 'Inter', sans-serif;
+}
+
+ion-header {
+  // A toolbar é transparente por padrão no CSS global, então a ajustamos aqui:
+  ion-toolbar {
+    --background: transparent;
+    --ion-color-base: transparent !important;
+    padding-top: env(safe-area-inset-top); // Para dispositivos com notch/barras de sistema
+  }
+}
+
+// Classe para aplicar um fundo branco quando a receita for carregada
+// Isso garante que o título, que é cinza/preto no HTML, fique legível
+.bg-white-toolbar ion-toolbar {
+  --background: #fff;
+  transition: background-color 0.3s ease;
+  // Adiciona uma sombra para fazer o cabeçalho "flutuar"
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+}
+
+ion-content {
+  --background: #fff;
+}
+
+.recipe-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.recipe-details-container {
+  position: relative;
+  // Eleva o container acima da imagem para o efeito "cartão"
+  margin-top: -20px;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  min-height: calc(100vh - 250px + 20px); /* Garante que a seção tenha altura suficiente */
+}
+
+.recipe-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.recipe-section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.instructions-text {
+  color: #555;
+  line-height: 1.8;
+}
+
+ion-chip {
+    --background: var(--ion-color-tertiary, #e0e0e0);
+    --color: var(--ion-color-dark, #333);
+    padding: 0 12px;
+}

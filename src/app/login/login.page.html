@@ -1,0 +1,54 @@
+<ion-content class="ion-padding" style="--background: #fff;">
+  <div class="flex flex-col items-center justify-center h-full px-4 text-center">
+    <h1 class="text-4xl font-bold text-orange-500 mb-2">Sabor App</h1>
+    <p class="text-gray-600 mb-8">Sabores inesquecíveis, na palma da sua mão!</p>
+    <div class="bg-white p-6 rounded-2xl shadow-xl w-full max-w-sm">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">
+        @if (isLoginMode) {
+          Bem-vindo de Volta!
+        } @else {
+          Crie sua Conta!
+        }
+      </h2>
+      <ion-item class="mb-4 rounded-lg">
+        <ion-icon name="mail-outline" slot="start" class="text-gray-400"></ion-icon>
+        <ion-input type="email" placeholder="E-mail" class="text-gray-800" [(ngModel)]="email"></ion-input>
+      </ion-item>
+      <ion-item class="mb-6 rounded-lg">
+        <ion-icon name="lock-closed-outline" slot="start" class="text-gray-400"></ion-icon>
+        <ion-input id="password-input" type="password" placeholder="Senha" class="text-gray-800" [(ngModel)]="password"></ion-input>
+        <ion-icon name="eye-outline" id="toggle-password" slot="end" class="text-gray-400 cursor-pointer"></ion-icon>
+      </ion-item>
+      @if (!isLoginMode) {
+        <ion-item class="mb-6 rounded-lg">
+          <ion-icon name="lock-closed-outline" slot="start" class="text-gray-400"></ion-icon>
+          <ion-input type="password" placeholder="Confirmar Senha" class="text-gray-800" [(ngModel)]="confirmPassword"></ion-input>
+        </ion-item>
+      }
+      @if (errorMessage) {
+        <div class="text-red-500 text-sm mb-4">{{ errorMessage }}</div>
+      }
+      <ion-button expand="block" (click)="handleMainButton()" class="w-full bg-orange-500 text-white font-bold py-3 rounded-xl shadow-lg transition-all duration-200 hover:bg-orange-600">
+        @if (isLoginMode) {
+          Entrar
+        } @else {
+          Cadastrar
+        }
+      </ion-button>
+      <div class="mt-8 text-sm text-gray-500">
+        @if (isLoginMode) {
+          Ainda não tem uma conta?
+        } @else {
+          Já tem uma conta?
+        }
+        <a role="button" (click)="toggleMode()" class="text-orange-500 font-bold hover:underline">
+          @if (isLoginMode) {
+            Cadastre-se
+          } @else {
+            Entrar
+          }
+        </a>
+      </div>
+    </div>
+  </div>
+</ion-content>

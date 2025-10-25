@@ -1,0 +1,131 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title class="font-semibold text-white">Informações do Projeto</ion-title>
+    <!-- Botão de Voltar (se esta página não for a aba principal) -->
+    <!-- Se for a aba principal (Grupo), você pode remover o ion-back-button -->
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding bg-gray-100">
+
+  <!-- Card Principal para as Informações do Projeto -->
+  <ion-card class="mt-4 rounded-lg shadow-lg">
+    <ion-card-header class="bg-gray-50 border-b border-gray-200 p-4">
+      <ion-card-title class="text-xl font-bold text-gray-800">Versão Preliminar do Projeto</ion-card-title>
+      <ion-card-subtitle class="text-sm text-gray-500">Desenvolvimento de Aplicativos Móveis</ion-card-subtitle>
+    </ion-card-header>
+
+    <!-- Conteúdo Dinâmico (Detalhes do App / Informações do Grupo) -->
+    <div class="p-6 min-h-[50vh]">
+
+      <!-- === ABA 1: DETALHES DO APP (Detalhes do Aplicativo) === -->
+      <!-- O *ngIf verifica o valor da variável activeSegment no componente TS -->
+      <div *ngIf="activeSegment() === 'app'">
+        <h2 class="text-lg font-bold text-gray-800 mb-4">Detalhes do Aplicativo</h2>
+
+        <!-- Descrição -->
+        <div class="mb-6">
+          <h3 class="text-md font-semibold text-primary mb-1">Descrição do APP</h3>
+          <p class="text-gray-700">{{ appDetails.description }}</p>
+        </div>
+
+        <!-- Ideia do Projeto -->
+        <div class="mb-6">
+          <h3 class="text-md font-semibold text-primary mb-1">Ideia do Projeto</h3>
+          <p class="text-gray-700">{{ appDetails.projectIdea }}</p>
+        </div>
+
+        <!-- Funcionalidades / APIs -->
+        <h3 class="text-md font-semibold text-primary mb-3">Funcionalidades e Recursos</h3>
+        <ul class="list-disc list-inside space-y-3">
+          <li *ngFor="let feature of appDetails.features" class="text-gray-700">
+            <span class="font-medium">{{ feature.name }}:</span> {{ feature.description }}
+          </li>
+        </ul>
+        
+        <p class="mt-6 text-sm text-gray-500">Versão: {{ appDetails.version }}</p>
+      </div>
+
+      <!-- === ABA 2: INFORMAÇÕES DO GRUPO === -->
+      <div *ngIf="activeSegment() === 'grupo'">
+        <h2 class="text-lg font-bold text-gray-800 mb-4">Informações do Grupo</h2>
+
+        <!-- Alunos -->
+        <div class="mb-6">
+          <h3 class="text-md font-semibold text-primary mb-2">Alunos</h3>
+          <ul class="list-disc list-inside space-y-1">
+            <li *ngFor="let student of groupDetails.students" class="text-gray-700">{{ student }}</li>
+          </ul>
+        </div>
+
+        <!-- Detalhes do Curso -->
+        <div class="mb-6">
+          <h3 class="text-md font-semibold text-primary mb-2">Detalhes do Curso</h3>
+          <p class="text-gray-700">
+            <span class="font-medium">Curso:</span> {{ groupDetails.courseDetails.course }}<br>
+            <span class="font-medium">Período:</span> {{ groupDetails.courseDetails.period }}<br>
+            <span class="font-medium">Ano:</span> {{ groupDetails.courseDetails.year }}<br>
+            <span class="font-medium">Turma:</span> {{ groupDetails.courseDetails.class }}<br>
+            <span class="font-medium">Unidade:</span> {{ groupDetails.courseDetails.unit }}
+          </p>
+        </div>
+      </div>
+      
+      <!-- === ABA 3: NOTAS (Opcional, se o print incluir) === -->
+      <div *ngIf="activeSegment() === 'notas'" class="text-center p-8 text-gray-500">
+        <p>Ainda não há notas adicionadas para este projeto.</p>
+      </div>
+    </div>
+
+    <!-- Segment Control (Abas) na parte inferior do Card -->
+    <!-- O (ionChange) chama a função no TS para atualizar o activeSegment() -->
+    <ion-segment 
+      [value]="activeSegment()" 
+      (ionChange)="segmentChanged($event)" 
+      mode="md" 
+      color="primary" 
+      class="border-t border-gray-200 bg-gray-50 p-0 m-0 w-full"
+    >
+      <ion-segment-button value="app" class="text-xs sm:text-sm py-3">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <ion-label class="ml-1 hidden sm:inline">DETALHES DO APP</ion-label>
+        <ion-label class="ml-1 sm:hidden">APP</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="grupo" class="text-xs sm:text-sm py-3">
+        <ion-icon name="people-outline"></ion-icon>
+        <ion-label class="ml-1 hidden sm:inline">INFORMAÇÕES DO GRUPO</ion-label>
+        <ion-label class="ml-1 sm:hidden">GRUPO</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="notas" class="text-xs sm:text-sm py-3">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <ion-label class="ml-1 hidden sm:inline">NOTAS</ion-label>
+        <ion-label class="ml-1 sm:hidden">NOTAS</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+  </ion-card>
+
+</ion-content>
+
+
+<!-- Footer fixo para navegação -->
+<ion-footer class="ion-no-border">
+  <ion-toolbar class="bg-white border-t border-gray-200">
+    <ion-tab-bar class="flex justify-around items-center h-full">
+      <ion-tab-button routerLink="/feed" class="flex-1 flex flex-col items-center">
+        <ion-icon name="home-outline" class="text-2xl"></ion-icon>
+        <ion-label class="text-xs">Início</ion-label>
+      </ion-tab-button>
+      <ion-tab-button routerLink="/salvas" class="flex-1 flex flex-col items-center">
+        <ion-icon name="bookmark-outline" class="text-2xl"></ion-icon>
+        <ion-label class="text-xs">Salvas</ion-label>
+      </ion-tab-button>
+      <ion-tab-button routerLink="/sobre-grupo" class="flex-1 flex flex-col items-center">
+        <ion-icon name="people-outline" class="text-2xl"></ion-icon>
+        <ion-label class="text-xs">Grupo</ion-label>
+      </ion-tab-button>
+    </ion-tab-bar>
+  </ion-toolbar>
+</ion-footer>
